@@ -160,6 +160,21 @@ export const constantRoutes = [
     ]
   },
 
+  {
+  path: '/video-list',
+  component: Layout,
+  redirect: '/video-list/index',
+  meta: { title: '视频中心', icon: 'Film' },
+  children: [
+    {
+      path: 'index',
+      component: () => import('@/views/video-list/index'),
+      name: 'VideoList',
+      meta: { title: '视频列表', icon: 'Film' }
+    }
+  ]
+},
+
   // 404 page must be placed at the end !!!
   { path: '*', redirect: '/404', hidden: true }
 ]
