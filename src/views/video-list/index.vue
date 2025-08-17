@@ -1,28 +1,58 @@
 <template>
   <div class="app-container">
     <el-row :gutter="20">
-      <el-col v-for="(video, index) in videoList" :key="index" :xs="24" :sm="12" :md="8" :lg="6">
+      <el-col
+        v-for="(video, index) in videoList"
+        :key="index"
+        :xs="24"
+        :sm="12"
+        :md="8"
+        :lg="6"
+      >
         <el-card class="video-card" shadow="hover">
           <div class="thumb-wrapper">
-            <video class="thumb-video" :src="video.url" preload="metadata" muted playsinline></video>
+            <video
+              class="thumb-video"
+              :src="video.url"
+              preload="metadata"
+              muted
+              playsinline
+            />
           </div>
           <div class="video-info">
             <div class="video-title">{{ video.name }}</div>
             <div class="video-date">{{ video.date }}</div>
           </div>
           <div class="video-actions">
-            <el-button size="mini" type="primary" @click="handlePlay(video.url)">播放</el-button>
-            <el-button size="mini" @click="handleDownload(video.url)">下载</el-button>
+            <el-button
+              type="primary"
+              @click="handlePlay(video.url)"
+            >播放</el-button>
+            <el-button
+              @click="handleDownload(video.url)"
+            >下载</el-button>
           </div>
         </el-card>
       </el-col>
     </el-row>
 
     <!-- 视频播放对话框 -->
-    <el-dialog :visible.sync="dialogVisible" :width="dialogWidth" :modal="true" :custom-style="dialogStyle" top="10vh"
-      @closed="resetDialogSize">
-      <video ref="player" class="responsive-video" controls autoplay :src="currentVideoUrl"
-        @loadedmetadata="onVideoLoaded">
+    <el-dialog
+      v-model="dialogVisible"
+      :width="dialogWidth"
+      :modal="true"
+      :custom-style="dialogStyle"
+      top="10vh"
+      @closed="resetDialogSize"
+    >
+      <video
+        ref="player"
+        class="responsive-video"
+        controls
+        autoplay
+        :src="currentVideoUrl"
+        @loadedmetadata="onVideoLoaded"
+      >
         您的浏览器不支持视频播放
       </video>
     </el-dialog>
@@ -98,14 +128,12 @@ export default {
 .app-container {
   padding: 20px;
 }
-
 .video-card {
   margin-bottom: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-
 .thumb-wrapper {
   width: 100%;
   height: 140px;
@@ -116,31 +144,26 @@ export default {
   overflow: hidden;
   border-radius: 6px;
 }
-
 .thumb-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   pointer-events: none;
 }
-
 .video-info {
   margin: 10px 0 0 0;
   width: 100%;
   text-align: left;
 }
-
 .video-title {
   font-weight: bold;
   font-size: 16px;
   margin-bottom: 4px;
 }
-
 .video-date {
   color: #888;
   font-size: 13px;
 }
-
 .video-actions {
   margin-top: 10px;
   width: 100%;
@@ -148,7 +171,6 @@ export default {
   justify-content: flex-end;
   gap: 8px;
 }
-
 .responsive-video {
   display: block;
   width: 100%;
